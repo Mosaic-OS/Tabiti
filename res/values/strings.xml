@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mosaic Assistant</string>
+
+    <!-- Shown while the microphone is open. [CHAR_LIMIT=50] -->
+    <string name="voice_listening">Listening&#8230;</string>
+    <!-- Shown after speech ends, while the words are being turned into text. [CHAR_LIMIT=50] -->
+    <string name="voice_working">One moment&#8230;</string>
+    <!-- Shown after transcription while the assistant prepares its answer. [CHAR_LIMIT=50] -->
+    <string name="voice_thinking">Working on your answer&#8230;</string>
+
+    <!-- Hint in the assistant input field. [CHAR_LIMIT=50] -->
+    <string name="assistant_hint">Ask Mosaic</string>
+    <!-- Accessibility label for the dictation button. [CHAR_LIMIT=NONE] -->
+    <string name="assistant_mic">Ask by voice</string>
+    <!-- Shown under answers produced without consulting the device. [CHAR_LIMIT=80] -->
+    <string name="assistant_disclaimer">Offline answer, may be inaccurate</string>
+    <!-- Fallback label for the button that carries out a proposed action. [CHAR_LIMIT=30] -->
+    <string name="assistant_open">Open</string>
+    <!-- Shown when the assistant could not answer at all. [CHAR_LIMIT=60] -->
+    <string name="assistant_unavailable">The assistant is not available right now</string>
+    <!-- Shown when no app on the device can carry out an action. [CHAR_LIMIT=60] -->
+    <string name="assistant_action_failed">Nothing on this phone could do that</string>
+    <!-- Shown when an action was refused for lack of a permission. [CHAR_LIMIT=60] -->
+    <string name="assistant_action_denied">Not allowed to do that</string>
+    <!-- Accessibility label for the close button. [CHAR_LIMIT=NONE] -->
+    <string name="assistant_dismiss">Dismiss the answer. Press and hold to clear the conversation.</string>
+    <!-- Accessibility label for the voice-mode close button. [CHAR_LIMIT=NONE] -->
+    <string name="assistant_close">Close assistant</string>
+    <!-- Accessibility label for the assistant icon. [CHAR_LIMIT=NONE] -->
+    <string name="assistant_bubble_description">Mosaic Assistant. Press and hold to open history, or tap to talk again in voice mode.</string>
+    <!-- Confirmation after a long press clears the conversation. [CHAR_LIMIT=60] -->
+    <string name="assistant_context_cleared">Assistant context cleared</string>
+    <!-- Accessibility label for the send button. [CHAR_LIMIT=NONE] -->
+    <string name="assistant_send">Send</string>
+    <!-- History entry after a command was carried out. [CHAR_LIMIT=20] -->
+    <string name="assistant_done">Done.</string>
+    <!-- Title of the on-device history. [CHAR_LIMIT=20] -->
+    <string name="assistant_history">History</string>
+    <!-- Accessibility label for returning from history. [CHAR_LIMIT=NONE] -->
+    <string name="assistant_history_back">Back to assistant</string>
+    <!-- Accessibility label for returning from a history detail. [CHAR_LIMIT=NONE] -->
+    <string name="assistant_history_back_to_list">Back to history</string>
+    <!-- Label for deleting every saved history entry. [CHAR_LIMIT=20] -->
+    <string name="assistant_history_clear">Clear</string>
+    <!-- Accessibility label for deleting one saved history entry. [CHAR_LIMIT=NONE] -->
+    <string name="assistant_history_delete">Delete history entry</string>
+    <!-- Accessibility label identifying the saved history entry being deleted. [CHAR_LIMIT=NONE] -->
+    <string name="assistant_history_delete_named">Delete history entry: %1$s</string>
+    <!-- Shown when there are no saved questions. [CHAR_LIMIT=50] -->
+    <string name="assistant_history_empty">No history yet</string>
+    <!-- Label above a saved question. [CHAR_LIMIT=20] -->
+    <string name="assistant_history_prompt">Prompt</string>
+    <!-- Label above a saved answer. [CHAR_LIMIT=20] -->
+    <string name="assistant_history_answer">Answer</string>
+    <!-- Shown when saved history could not be deleted. [CHAR_LIMIT=60] -->
+    <string name="assistant_history_clear_failed">Couldn&#8217;t clear history</string>
+    <!-- Shown when one saved history entry could not be deleted. [CHAR_LIMIT=60] -->
+    <string name="assistant_history_delete_failed">Couldn&#8217;t delete history entry</string>
+</resources>

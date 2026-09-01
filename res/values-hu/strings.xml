@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mosaic Asszistens</string>
+    <string name="voice_listening">Figyelek&#8230;</string>
+    <string name="voice_working">Egy pillanat&#8230;</string>
+    <string name="voice_thinking">Dolgozom a válaszon&#8230;</string>
+    <string name="assistant_hint">Kérdezzen a Mosaictól</string>
+    <string name="assistant_mic">Kérdezzen beszéddel</string>
+    <string name="assistant_disclaimer">Offline válasz, pontatlan lehet</string>
+    <string name="assistant_open">Megnyitás</string>
+    <string name="assistant_unavailable">Az asszistens jelenleg nem érhető el</string>
+    <string name="assistant_action_failed">Ezen a telefonon semmi sem képes erre</string>
+    <string name="assistant_action_denied">Nem engedélyezett művelet</string>
+    <string name="assistant_dismiss">Vesse el a választ. Nyomja meg és tartsa lenyomva a beszélgetés törléséhez.</string>
+    <string name="assistant_close">Az asszisztens bezárása</string>
+    <string name="assistant_bubble_description">Mosaic Asszistens. Nyomja meg és tartsa lenyomva az előzmények megnyitásához, vagy koppintson rá, ha újra beszélni szeretne hangalapú módban.</string>
+    <string name="assistant_context_cleared">Az asszisztens kontextusa törölve</string>
+    <string name="assistant_send">Küldés</string>
+    <string name="assistant_done">Kész.</string>
+    <string name="assistant_history">Előzmények</string>
+    <string name="assistant_history_back">Vissza az asszisztenshez</string>
+    <string name="assistant_history_back_to_list">Vissza az előzményekhez</string>
+    <string name="assistant_history_clear">Törlés</string>
+    <string name="assistant_history_delete">Előzmény törlése</string>
+    <string name="assistant_history_delete_named">%1$s előzmény törlése</string>
+    <string name="assistant_history_empty">Még nincs előzmény</string>
+    <string name="assistant_history_prompt">Utasítás</string>
+    <string name="assistant_history_answer">Válasz</string>
+    <string name="assistant_history_clear_failed">Nem lehetett törölni az előzményeket</string>
+    <string name="assistant_history_delete_failed">Nem lehetett törölni az előzményt</string>
+</resources>

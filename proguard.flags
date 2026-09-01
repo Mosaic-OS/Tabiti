@@ -1,0 +1,6 @@
+# The JNI layer resolves these by name at runtime, so they must survive shrinking.
+-keepclasseswithmembernames class * {
+    native <methods>;
+}
+-keep class app.mosaicos.assistant.engine.LlamaBridge { *; }
+-keep interface app.mosaicos.assistant.engine.LlamaBridge$TokenListener { *; }
