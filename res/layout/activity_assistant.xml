@@ -55,8 +55,7 @@
             android:outlineProvider="background"
             android:padding="15dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_assistant"
-            android:tint="?android:attr/colorAccent" />
+            android:src="@drawable/ic_timty_mark" />
 
         <FrameLayout
             android:id="@+id/assistant_card"
@@ -140,7 +139,7 @@
                             android:textColor="?android:attr/textColorPrimary"
                             android:textSize="15sp" />
 
-                        <app.mosaicos.assistant.ui.BoundedScrollView
+                        <apps.mosaicos.timty.ui.BoundedScrollView
                             android:id="@+id/assistant_voice_answer_scroll"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -161,7 +160,7 @@
                                 android:textIsSelectable="true"
                                 android:textSize="15sp" />
 
-                        </app.mosaicos.assistant.ui.BoundedScrollView>
+                        </apps.mosaicos.timty.ui.BoundedScrollView>
 
                     </FrameLayout>
 
@@ -184,7 +183,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:visibility="gone">
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -259,7 +259,7 @@
 
                 </LinearLayout>
 
-                <app.mosaicos.assistant.ui.BoundedScrollView
+                <apps.mosaicos.timty.ui.BoundedScrollView
                     android:id="@+id/assistant_answer_scroll"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -280,7 +280,7 @@
                         android:textIsSelectable="true"
                         android:textSize="15sp" />
 
-                </app.mosaicos.assistant.ui.BoundedScrollView>
+                </apps.mosaicos.timty.ui.BoundedScrollView>
 
                 <TextView
                     android:id="@+id/assistant_disclaimer"
@@ -318,6 +318,29 @@
                         android:visibility="gone" />
 
             </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/assistant_model_availability"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingTop="8dp">
+
+                    <TextView
+                        android:id="@+id/assistant_model_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/assistant_model_absent" />
+
+                    <Button
+                        android:id="@+id/assistant_manage_models"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/assistant_manage_models" />
+
+                </LinearLayout>
 
             </LinearLayout>
 
@@ -392,7 +415,7 @@
                         android:layout_height="48dp"
                         android:layout_gravity="center" />
 
-                    <app.mosaicos.assistant.ui.BoundedScrollView
+                    <apps.mosaicos.timty.ui.BoundedScrollView
                         android:id="@+id/assistant_history_list_scroll"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -409,9 +432,9 @@
                             android:orientation="vertical"
                             android:showDividers="middle" />
 
-                    </app.mosaicos.assistant.ui.BoundedScrollView>
+                    </apps.mosaicos.timty.ui.BoundedScrollView>
 
-                    <app.mosaicos.assistant.ui.BoundedScrollView
+                    <apps.mosaicos.timty.ui.BoundedScrollView
                         android:id="@+id/assistant_history_detail_scroll"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -465,7 +488,7 @@
 
                         </LinearLayout>
 
-                    </app.mosaicos.assistant.ui.BoundedScrollView>
+                    </apps.mosaicos.timty.ui.BoundedScrollView>
 
                 </FrameLayout>
 

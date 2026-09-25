@@ -18,6 +18,9 @@
 #include <android/log.h>
 
 #include <string>
+#include <cstdio>
+#include <fcntl.h>
+#include <unistd.h>
 #include <vector>
 
 #include "whisper.h"
@@ -29,16 +32,36 @@
 extern "C" {
 
 JNIEXPORT jlong JNICALL
-Java_app_mosaicos_assistant_voice_WhisperBridge_nativeInit(
-        JNIEnv *env, jclass /*clazz*/, jstring modelPath) {
-    const char *path = env->GetStringUTFChars(modelPath, nullptr);
-    if (path == nullptr) {
+Java_apps_mosaicos_timty_voice_WhisperBridge_nativeInit(
+        JNIEnv * /*env*/, jclass /*clazz*/, jint modelFd) {
+    const int retained = fcntl(modelFd, F_DUPFD_CLOEXEC, 0);
+    if (retained < 0) return 0;
+    FILE *file = fdopen(retained, "rb");
+    if (file == nullptr) {
+        close(retained);
         return 0;
     }
+    if (fseeko(file, 0, SEEK_SET) != 0) {
+        fclose(file);
+        return 0;
+    }
+    whisper_model_loader loader{};
+    loader.context = file;
+    loader.read = [](void *source, void *output, size_t size) {
+        return fread(output, 1, size, static_cast<FILE *>(source));
+    };
+    loader.eof = [](void *source) { return feof(static_cast<FILE *>(source)) != 0; };
+    // The retained FILE is closed here so read errors can be checked after the loader returns.
+    loader.close = [](void *) {};
     whisper_context_params params = whisper_context_default_params();
     params.use_gpu = false;
-    whisper_context *ctx = whisper_init_from_file_with_params(path, params);
-    env->ReleaseStringUTFChars(modelPath, path);
+    whisper_context *ctx = whisper_init_with_params(&loader, params);
+    const bool readFailed = ferror(file) != 0;
+    fclose(file);
+    if (readFailed && ctx != nullptr) {
+        whisper_free(ctx);
+        return 0;
+    }
     if (ctx == nullptr) {
         LOGE("Could not load whisper model");
         return 0;
@@ -48,7 +71,7 @@ Java_app_mosaicos_assistant_voice_WhisperBridge_nativeInit(
 }
 
 JNIEXPORT void JNICALL
-Java_app_mosaicos_assistant_voice_WhisperBridge_nativeFree(
+Java_apps_mosaicos_timty_voice_WhisperBridge_nativeFree(
         JNIEnv * /*env*/, jclass /*clazz*/, jlong handle) {
     if (handle != 0) {
         whisper_free(reinterpret_cast<whisper_context *>(handle));
@@ -56,7 +79,7 @@ Java_app_mosaicos_assistant_voice_WhisperBridge_nativeFree(
 }
 
 JNIEXPORT jstring JNICALL
-Java_app_mosaicos_assistant_voice_WhisperBridge_nativeTranscribe(
+Java_apps_mosaicos_timty_voice_WhisperBridge_nativeTranscribe(
         JNIEnv *env, jclass /*clazz*/, jlong handle, jfloatArray pcm, jint threadCount) {
     auto *ctx = reinterpret_cast<whisper_context *>(handle);
     if (ctx == nullptr || pcm == nullptr) {
@@ -82,7 +105,9 @@ Java_app_mosaicos_assistant_voice_WhisperBridge_nativeTranscribe(
 
     if (whisper_full(ctx, params, samples.data(), sampleCount) != 0) {
         LOGE("Transcription failed");
-        return env->NewStringUTF("");
+        jclass error = env->FindClass("java/io/IOException");
+        if (error != nullptr) env->ThrowNew(error, "Speech model unavailable");
+        return nullptr;
     }
 
     std::string text;

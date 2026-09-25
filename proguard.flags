@@ -2,5 +2,5 @@
 -keepclasseswithmembernames class * {
     native <methods>;
 }
--keep class app.mosaicos.assistant.engine.LlamaBridge { *; }
--keep interface app.mosaicos.assistant.engine.LlamaBridge$TokenListener { *; }
+-keep class apps.mosaicos.timty.engine.LlamaBridge { *; }
+-keep interface apps.mosaicos.timty.engine.LlamaBridge$TokenListener { *; }

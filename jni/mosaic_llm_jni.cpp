@@ -20,6 +20,9 @@
 #include <algorithm>
 #include <atomic>
 #include <cstring>
+#include <cstdio>
+#include <fcntl.h>
+#include <unistd.h>
 #include <memory>
 #include <mutex>
 #include <string>
@@ -34,6 +37,7 @@
 namespace {
 
 struct MosaicLlm {
+    FILE *modelFile = nullptr;
     llama_model *model = nullptr;
     llama_context *ctx = nullptr;
     const llama_vocab *vocab = nullptr;
@@ -51,6 +55,7 @@ struct MosaicLlm {
         if (model != nullptr) {
             llama_model_free(model);
         }
+        if (modelFile != nullptr) fclose(modelFile);
     }
 };
 
@@ -155,8 +160,8 @@ std::string matchStopString(const std::string &text, const std::vector<std::stri
 extern "C" {
 
 JNIEXPORT jlong JNICALL
-Java_app_mosaicos_assistant_engine_LlamaBridge_nativeLoad(
-        JNIEnv *env, jclass /*clazz*/, jstring modelPath, jint contextSize, jint threadCount,
+Java_apps_mosaicos_timty_engine_LlamaBridge_nativeLoad(
+        JNIEnv * /*env*/, jclass /*clazz*/, jint modelFd, jint contextSize, jint threadCount,
         jint batchThreadCount) {
     static std::once_flag backendOnce;
     std::call_once(backendOnce, []() {
@@ -164,13 +169,15 @@ Java_app_mosaicos_assistant_engine_LlamaBridge_nativeLoad(
         llama_backend_init();
     });
 
-    const std::string path = jstringToUtf8(env, modelPath);
-    if (path.empty()) {
-        LOGE("nativeLoad called with an empty model path");
+    const int retained = fcntl(modelFd, F_DUPFD_CLOEXEC, 0);
+    if (retained < 0) return 0;
+    auto llm = std::make_unique<MosaicLlm>();
+    llm->modelFile = fdopen(retained, "rb");
+    if (llm->modelFile == nullptr) {
+        close(retained);
         return 0;
     }
-
-    auto llm = std::make_unique<MosaicLlm>();
+    if (fseeko(llm->modelFile, 0, SEEK_SET) != 0) return 0;
 
     llama_model_params modelParams = llama_model_default_params();
     modelParams.n_gpu_layers = 0;
@@ -179,9 +186,9 @@ Java_app_mosaicos_assistant_engine_LlamaBridge_nativeLoad(
     // Deliberately not MMAP_MLOCK: pinning the weights would defeat exactly that.
     modelParams.load_mode = LLAMA_LOAD_MODE_MMAP;
 
-    llm->model = llama_model_load_from_file(path.c_str(), modelParams);
+    llm->model = llama_model_load_from_file_ptr(llm->modelFile, modelParams);
     if (llm->model == nullptr) {
-        LOGE("Failed to load model from %s", path.c_str());
+        LOGE("Failed to load verified model descriptor");
         return 0;
     }
     llm->vocab = llama_model_get_vocab(llm->model);
@@ -198,30 +205,30 @@ Java_app_mosaicos_assistant_engine_LlamaBridge_nativeLoad(
 
     llm->ctx = llama_init_from_model(llm->model, contextParams);
     if (llm->ctx == nullptr) {
-        LOGE("Failed to create a context for %s", path.c_str());
+        LOGE("Failed to create a model context");
         return 0;
     }
 
-    LOGI("Loaded %s (ctx=%d, threads=%d, batch threads=%d)",
-         path.c_str(), contextSize, threadCount, batchThreadCount);
+    LOGI("Loaded verified model (ctx=%d, threads=%d, batch threads=%d)",
+         contextSize, threadCount, batchThreadCount);
     return reinterpret_cast<jlong>(llm.release());
 }
 
 JNIEXPORT void JNICALL
-Java_app_mosaicos_assistant_engine_LlamaBridge_nativeFree(
+Java_apps_mosaicos_timty_engine_LlamaBridge_nativeFree(
         JNIEnv * /*env*/, jclass /*clazz*/, jlong handle) {
     delete fromHandle(handle);
 }
 
 JNIEXPORT jint JNICALL
-Java_app_mosaicos_assistant_engine_LlamaBridge_nativeContextSize(
+Java_apps_mosaicos_timty_engine_LlamaBridge_nativeContextSize(
         JNIEnv * /*env*/, jclass /*clazz*/, jlong handle) {
     MosaicLlm *llm = fromHandle(handle);
     return llm == nullptr ? 0 : static_cast<jint>(llama_n_ctx(llm->ctx));
 }
 
 JNIEXPORT jint JNICALL
-Java_app_mosaicos_assistant_engine_LlamaBridge_nativeTokenCount(
+Java_apps_mosaicos_timty_engine_LlamaBridge_nativeTokenCount(
         JNIEnv *env, jclass /*clazz*/, jlong handle, jstring text) {
     MosaicLlm *llm = fromHandle(handle);
     if (llm == nullptr) {
@@ -231,7 +238,7 @@ Java_app_mosaicos_assistant_engine_LlamaBridge_nativeTokenCount(
 }
 
 JNIEXPORT void JNICALL
-Java_app_mosaicos_assistant_engine_LlamaBridge_nativeReset(
+Java_apps_mosaicos_timty_engine_LlamaBridge_nativeReset(
         JNIEnv * /*env*/, jclass /*clazz*/, jlong handle) {
     MosaicLlm *llm = fromHandle(handle);
     if (llm == nullptr) {
@@ -244,7 +251,7 @@ Java_app_mosaicos_assistant_engine_LlamaBridge_nativeReset(
 }
 
 JNIEXPORT jboolean JNICALL
-Java_app_mosaicos_assistant_engine_LlamaBridge_nativeSaveState(
+Java_apps_mosaicos_timty_engine_LlamaBridge_nativeSaveState(
         JNIEnv *env, jclass /*clazz*/, jlong handle, jstring pathText) {
     MosaicLlm *llm = fromHandle(handle);
     if (llm == nullptr || llm->cached.empty()) {
@@ -265,7 +272,7 @@ Java_app_mosaicos_assistant_engine_LlamaBridge_nativeSaveState(
 }
 
 JNIEXPORT jboolean JNICALL
-Java_app_mosaicos_assistant_engine_LlamaBridge_nativeRestoreState(
+Java_apps_mosaicos_timty_engine_LlamaBridge_nativeRestoreState(
         JNIEnv *env, jclass /*clazz*/, jlong handle, jstring pathText, jstring promptText) {
     MosaicLlm *llm = fromHandle(handle);
     if (llm == nullptr) {
@@ -308,7 +315,7 @@ Java_app_mosaicos_assistant_engine_LlamaBridge_nativeRestoreState(
 }
 
 JNIEXPORT void JNICALL
-Java_app_mosaicos_assistant_engine_LlamaBridge_nativeCancel(
+Java_apps_mosaicos_timty_engine_LlamaBridge_nativeCancel(
         JNIEnv * /*env*/, jclass /*clazz*/, jlong handle) {
     MosaicLlm *llm = fromHandle(handle);
     if (llm != nullptr) {
@@ -317,7 +324,7 @@ Java_app_mosaicos_assistant_engine_LlamaBridge_nativeCancel(
 }
 
 JNIEXPORT jstring JNICALL
-Java_app_mosaicos_assistant_engine_LlamaBridge_nativeGenerate(
+Java_apps_mosaicos_timty_engine_LlamaBridge_nativeGenerate(
         JNIEnv *env, jclass /*clazz*/, jlong handle, jstring promptText, jint maxTokens,
         jfloat temperature, jfloat topP, jint topK, jfloat presencePenalty,
         jobjectArray stopStrings, jobject listener) {
@@ -399,6 +406,7 @@ Java_app_mosaicos_assistant_engine_LlamaBridge_nativeGenerate(
     // Prefill in n_batch-sized chunks so a long prompt cannot overrun the batch.
     const int32_t batchSize = 256;
     bool decodeFailed = false;
+    bool engineFailed = false;
     for (size_t offset = reuse; offset < tokens.size(); offset += batchSize) {
         if (llm->cancel.load()) {
             decodeFailed = true;
@@ -409,6 +417,7 @@ Java_app_mosaicos_assistant_engine_LlamaBridge_nativeGenerate(
         llama_batch batch = llama_batch_get_one(tokens.data() + offset, chunk);
         if (llama_decode(llm->ctx, batch) != 0) {
             LOGE("llama_decode failed during prefill");
+            engineFailed = !llm->cancel.load();
             decodeFailed = true;
             break;
         }
@@ -469,6 +478,7 @@ Java_app_mosaicos_assistant_engine_LlamaBridge_nativeGenerate(
         llama_batch batch = llama_batch_get_one(const_cast<llama_token *>(&token), 1);
         if (llama_decode(llm->ctx, batch) != 0) {
             LOGE("llama_decode failed during generation");
+            engineFailed = !llm->cancel.load();
             llm->cached.clear();
             llm->cachedText.clear();
             break;
@@ -482,6 +492,11 @@ Java_app_mosaicos_assistant_engine_LlamaBridge_nativeGenerate(
     LOGI("Generated %d tokens", generatedCount);
 
     llama_sampler_free(sampler);
+    if (engineFailed) {
+        jclass error = env->FindClass("java/io/IOException");
+        if (error != nullptr) env->ThrowNew(error, "Model inference unavailable");
+        return nullptr;
+    }
     return env->NewStringUTF(full.c_str());
 }
 

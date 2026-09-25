@@ -15,9 +15,10 @@
      limitations under the License.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="app.mosaicos.assistant">
+    package="apps.mosaicos.timty">
 
     <queries>
+        <package android:name="apps.mosaicos.io" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
@@ -65,33 +66,43 @@
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <uses-permission android:name="android.permission.DEVICE_POWER" />
-    <uses-permission android:name="app.mosaicos.assistant.permission.BIND_ASSISTANT" />
+    <uses-permission android:name="apps.mosaicos.timty.permission.BIND_ASSISTANT" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.GRANT_RUNTIME_PERMISSIONS" />
 
+    <uses-permission android:name="apps.mosaicos.timty.permission.READ_MODELS" />
+    <permission android:name="apps.mosaicos.timty.permission.READ_MODELS"
+        android:protectionLevel="signature" />
+
     <permission
-        android:name="app.mosaicos.assistant.permission.BIND_ASSISTANT"
+        android:name="apps.mosaicos.timty.permission.BIND_ASSISTANT"
         android:protectionLevel="signature" />
 
     <application
         android:allowBackup="false"
         android:allowClearUserData="false"
         android:defaultToDeviceProtectedStorage="true"
-        android:directBootAware="true"
+        android:directBootAware="false"
         android:hasCode="true"
-        android:icon="@mipmap/ic_assistant_launcher"
-        android:roundIcon="@mipmap/ic_assistant_launcher"
-        android:label="@string/app_name">
+        android:icon="@mipmap/ic_timty_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_timty_launcher">
+
+        <service android:name=".engine.ModelControlService"
+            android:exported="true" android:process=":engine" android:directBootAware="false" />
+        <service android:name=".voice.SpeechService"
+            android:exported="false" android:process=":engine" android:directBootAware="false" />
 
         <service
             android:name=".engine.AssistantService"
+            android:directBootAware="false"
             android:exported="true"
-            android:permission="app.mosaicos.assistant.permission.BIND_ASSISTANT"
+            android:permission="apps.mosaicos.timty.permission.BIND_ASSISTANT"
             android:process=":engine" />
 
         <service
-            android:name=".voiceinteraction.MosaicVoiceInteractionService"
+            android:name=".voiceinteraction.TimtyVoiceInteractionService"
             android:exported="true"
             android:permission="android.permission.BIND_VOICE_INTERACTION"
             android:process=":interaction">
@@ -104,7 +115,7 @@
         </service>
 
         <service
-            android:name=".voiceinteraction.MosaicVoiceInteractionSessionService"
+            android:name=".voiceinteraction.TimtyVoiceInteractionSessionService"
             android:exported="true"
             android:permission="android.permission.BIND_VOICE_INTERACTION" />
 
@@ -150,7 +161,7 @@
             android:excludeFromRecents="true"
             android:exported="true"
             android:noHistory="true"
-            android:permission="app.mosaicos.assistant.permission.BIND_ASSISTANT"
+            android:permission="apps.mosaicos.timty.permission.BIND_ASSISTANT"
             android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar" />
 
     </application>

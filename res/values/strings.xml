@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Mosaic Assistant</string>
+    <string name="app_name">Timty</string>
 
     <!-- Shown while the microphone is open. [CHAR_LIMIT=50] -->
     <string name="voice_listening">Listening&#8230;</string>
@@ -10,7 +10,7 @@
     <string name="voice_thinking">Working on your answer&#8230;</string>
 
     <!-- Hint in the assistant input field. [CHAR_LIMIT=50] -->
-    <string name="assistant_hint">Ask Mosaic</string>
+    <string name="assistant_hint">Ask Timty</string>
     <!-- Accessibility label for the dictation button. [CHAR_LIMIT=NONE] -->
     <string name="assistant_mic">Ask by voice</string>
     <!-- Shown under answers produced without consulting the device. [CHAR_LIMIT=80] -->
@@ -28,7 +28,7 @@
     <!-- Accessibility label for the voice-mode close button. [CHAR_LIMIT=NONE] -->
     <string name="assistant_close">Close assistant</string>
     <!-- Accessibility label for the assistant icon. [CHAR_LIMIT=NONE] -->
-    <string name="assistant_bubble_description">Mosaic Assistant. Press and hold to open history, or tap to talk again in voice mode.</string>
+    <string name="assistant_bubble_description">Timty. Press and hold to open history, or tap to talk again in voice mode.</string>
     <!-- Confirmation after a long press clears the conversation. [CHAR_LIMIT=60] -->
     <string name="assistant_context_cleared">Assistant context cleared</string>
     <!-- Accessibility label for the send button. [CHAR_LIMIT=NONE] -->

@@ -1,4 +1,4 @@
-# Mosaic Assistant
+# Timty
 
 An on-device AI assistant built into MosaicOS. It answers questions and carries out
 actions on the phone, and it does all of it locally: the app holds no internet
@@ -77,10 +77,10 @@ Long-press the assistant icon above the input to see recent prompt history and a
 
 ## Requirements
 
-Mosaic Assistant must be selected under **Settings > Apps > Default apps > Digital
+Timty must be selected under **Settings > Apps > Default apps > Digital
 assistant app**.
 The Launcher's "Show AI assistant" switch controls only whether the entry appears in the
-Home screen long-press menu, and it is greyed out while Mosaic is not the selected
+Home screen long-press menu, and it is greyed out while Timty is not the selected
 assistant.
 
 Any other assistant can be installed and used normally alongside it.
@@ -89,8 +89,8 @@ Any other assistant can be installed and used normally alongside it.
 
 Answers normally arrive within a few seconds. The first question after a reboot takes
 longer, because the model has to be read from storage and the prompt prepared. The assistant
-warms itself in the background after boot and again when you open it, so in practice this is
-usually paid before you finish typing.
+starts loading an installed, verified model when you open it, no model is read at boot.
+Missing or rejected warm caches require a fresh system-prompt prefill.
 
 The 2B model is small. It handles device commands and short factual questions well, and it
 is less reliable on long reasoning or obscure knowledge. Answers drawn from the model rather
@@ -122,5 +122,10 @@ This implementation itself is considere alpha. It is functional and can be used 
 
 
 Bugs are to be expected. If something behaves unexpectedly, please note what you asked, what happened, (attach logs if possible) and report the issue in this repository's [issue tracker](https://github.com/Mosaic-OS/MosaicAssistant/issues)
-##
-*The assistant is called Mosaic. We know, not exactly the most creative name. We will change it once we come up with something better.*
+
+## Optional offline models
+
+MosaicOS ships a catalog and no weights by default. Open **Manage offline models** in
+Timty or MosaicStore and import the exact supported raw file through the
+document picker. A copied file becomes eligible only after this import,
+SHA-256 verification, fs-verity setup, and comparison with the catalog.

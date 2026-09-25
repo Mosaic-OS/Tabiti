@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Mosaic Asszistens</string>
     <string name="voice_listening">Figyelek&#8230;</string>
     <string name="voice_working">Egy pillanat&#8230;</string>
     <string name="voice_thinking">Dolgozom a válaszon&#8230;</string>
-    <string name="assistant_hint">Kérdezzen a Mosaictól</string>
+    <string name="assistant_hint">Kérdezzen a Timtytől</string>
     <string name="assistant_mic">Kérdezzen beszéddel</string>
     <string name="assistant_disclaimer">Offline válasz, pontatlan lehet</string>
     <string name="assistant_open">Megnyitás</string>
@@ -13,7 +12,7 @@
     <string name="assistant_action_denied">Nem engedélyezett művelet</string>
     <string name="assistant_dismiss">Vesse el a választ. Nyomja meg és tartsa lenyomva a beszélgetés törléséhez.</string>
     <string name="assistant_close">Az asszisztens bezárása</string>
-    <string name="assistant_bubble_description">Mosaic Asszistens. Nyomja meg és tartsa lenyomva az előzmények megnyitásához, vagy koppintson rá, ha újra beszélni szeretne hangalapú módban.</string>
+    <string name="assistant_bubble_description">Timty. Nyomja meg és tartsa lenyomva az előzmények megnyitásához, vagy koppintson rá, ha újra beszélni szeretne hangalapú módban.</string>
     <string name="assistant_context_cleared">Az asszisztens kontextusa törölve</string>
     <string name="assistant_send">Küldés</string>
     <string name="assistant_done">Kész.</string>

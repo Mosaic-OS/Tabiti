@@ -18,10 +18,10 @@ package {
 
 // The AIDL and the binding helper, shared with the launcher.
 java_library {
-    name: "mosaic-assistant-client",
+    name: "timty-client",
     srcs: [
-        "aidl/**/*.aidl",
-        "client/java/**/*.kt",
+        "aidl/apps/mosaicos/timty/**/*.aidl",
+        "client/java/apps/mosaicos/timty/**/*.kt",
     ],
     aidl: {
         local_include_dirs: ["aidl"],
@@ -92,12 +92,13 @@ cc_library_shared {
 }
 
 android_app {
-    name: "MosaicAssistant",
-    srcs: ["java/**/*.kt"],
+    name: "Timty",
+    srcs: ["java/apps/mosaicos/timty/**/*.kt"],
     resource_dirs: ["res"],
 
-    static_libs: ["mosaic-assistant-client"],
+    static_libs: ["timty-client", "mosaic-model-client"],
     jni_libs: [
+        "libmosaicverity",
         "libmosaicllm",
         "libmosaicwhisper",
     ],
@@ -107,7 +108,31 @@ android_app {
     min_sdk_version: "31",
     compile_multilib: "64",
 
+    enabled: select(product_variable("device_primary_arch"), {
+        "x86_64": false,
+        default: true,
+    }),
+
     optimize: {
         proguard_flags_files: ["proguard.flags"],
     },
+}
+
+java_library {
+    name: "mosaic-model-client",
+    srcs: ["model-api/java/**/*.kt", "model-api/aidl/**/*.aidl"],
+    aidl: { local_include_dirs: ["model-api/aidl"] },
+    sdk_version: "current",
+    min_sdk_version: "31",
+}
+
+cc_library_shared {
+    name: "libmosaicverity",
+    srcs: ["jni/model_verity.cpp"],
+    header_libs: ["jni_headers"],
+    sdk_version: "31",
+    stl: "c++_static",
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    cppflags: ["-std=c++17"],
+    compile_multilib: "64",
 }
