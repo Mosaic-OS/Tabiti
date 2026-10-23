@@ -15,10 +15,159 @@
      limitations under the License.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="apps.mosaicos.timty">
+    package="apps.mosaicos.tabiti">
 
     <queries>
         <package android:name="apps.mosaicos.io" />
+        <package android:name="com.whatsapp" />
+        <package android:name="com.viber.voip" />
+        <package android:name="com.facebook.orca" />
+        <package android:name="com.spotify.music" />
+        <package android:name="com.google.android.apps.youtube.music" />
+        <package android:name="app.grapheneos.speechservices" />
+        <intent>
+            <action android:name="android.intent.action.CALL" />
+            <data android:scheme="tel" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" android:host="wa.me" />
+        </intent>
+        <intent>
+            <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="text/plain" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.EDIT" />
+            <data android:mimeType="vnd.android.cursor.item/event" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.POWER_USAGE_SUMMARY" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.ACCESSIBILITY_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.ACTION_PRINT_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.AIRPLANE_MODE_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.APPLICATION_DEVELOPMENT_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.APPLICATION_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.BATTERY_SAVER_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.BIOMETRIC_ENROLL" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.BLUETOOTH_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.CAST_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.DARK_THEME_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.DATA_USAGE_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.DATE_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.DEVICE_INFO_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.DISPLAY_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.HOME_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.INPUT_METHOD_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.INTERNAL_STORAGE_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.LOCALE_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.LOCATION_SOURCE_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.MANAGE_DEFAULT_APPS_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.NFC_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.NIGHT_DISPLAY_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.NOTIFICATION_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.PRIVACY_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.SECURITY_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.SOUND_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.SYNC_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.TETHER_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.USER_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.VOICE_INPUT_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.VPN_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.WIFI_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.WIRELESS_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.ZEN_MODE_SETTINGS" />
+        </intent>
+        <provider android:authorities="com.android.contacts" />
+        <provider android:authorities="sms" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
@@ -55,6 +204,10 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.READ_ASSIST_STRUCTURE_SCREEN_CONTENT" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL" />
+    <uses-permission android:name="android.permission.OBSERVE_GRANT_REVOKE_PERMISSIONS" />
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
@@ -66,17 +219,17 @@
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <uses-permission android:name="android.permission.DEVICE_POWER" />
-    <uses-permission android:name="apps.mosaicos.timty.permission.BIND_ASSISTANT" />
+    <uses-permission android:name="apps.mosaicos.tabiti.permission.BIND_ASSISTANT" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.GRANT_RUNTIME_PERMISSIONS" />
 
-    <uses-permission android:name="apps.mosaicos.timty.permission.READ_MODELS" />
-    <permission android:name="apps.mosaicos.timty.permission.READ_MODELS"
+    <uses-permission android:name="apps.mosaicos.tabiti.permission.READ_MODELS" />
+    <permission android:name="apps.mosaicos.tabiti.permission.READ_MODELS"
         android:protectionLevel="signature" />
 
     <permission
-        android:name="apps.mosaicos.timty.permission.BIND_ASSISTANT"
+        android:name="apps.mosaicos.tabiti.permission.BIND_ASSISTANT"
         android:protectionLevel="signature" />
 
     <application
@@ -85,12 +238,53 @@
         android:defaultToDeviceProtectedStorage="true"
         android:directBootAware="false"
         android:hasCode="true"
-        android:icon="@mipmap/ic_timty_launcher"
+        android:icon="@mipmap/ic_tabiti_launcher"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_timty_launcher">
+        android:roundIcon="@mipmap/ic_tabiti_launcher">
+
+        <service android:name=".tts.HungarianTtsService"
+            android:exported="true" android:process=":tts" android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TTS_SERVICE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="android.speech.tts" android:resource="@xml/tts_engine" />
+            <meta-data android:name="mosaicos.tts.private_engine" android:value="true" />
+        </service>
+        <service android:name=".tts.TtsModelControlService"
+            android:exported="true" android:process=":tts" android:directBootAware="false" />
+        <activity android:name=".tts.TtsDataActivity"
+            android:exported="true" android:process=":tts" android:excludeFromRecents="true"
+            android:theme="@style/AssistantOverlay">
+            <intent-filter>
+                <action android:name="android.speech.tts.engine.CHECK_TTS_DATA" />
+                <action android:name="android.speech.tts.engine.GET_SAMPLE_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".tts.InstallTtsDataActivity"
+            android:exported="true" android:process=":tts" android:excludeFromRecents="true"
+            android:theme="@style/AssistantOverlay">
+            <intent-filter>
+                <action android:name="android.speech.tts.engine.INSTALL_TTS_DATA" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
 
         <service android:name=".engine.ModelControlService"
             android:exported="true" android:process=":engine" android:directBootAware="false" />
+        <activity android:name=".ui.NativeToolActivity"
+            android:exported="false" android:process=":engine" android:excludeFromRecents="true"
+            android:theme="@style/AssistantNative" />
+        <activity android:name=".ui.NotesActivity"
+            android:exported="false" android:process=":engine" android:excludeFromRecents="true"
+            android:theme="@style/AssistantGuide" />
+        <activity android:name=".ui.AssistantSettingsActivity"
+            android:exported="true" android:process=":engine" android:label="@string/tools_settings_title"
+            android:theme="@style/AssistantGuide" />
+        <activity android:name=".permission.ContactAccessActivity"
+            android:exported="false" android:process=":engine" android:excludeFromRecents="true"
+            android:theme="@style/AssistantOverlay" />
         <service android:name=".voice.SpeechService"
             android:exported="false" android:process=":engine" android:directBootAware="false" />
 
@@ -98,11 +292,11 @@
             android:name=".engine.AssistantService"
             android:directBootAware="false"
             android:exported="true"
-            android:permission="apps.mosaicos.timty.permission.BIND_ASSISTANT"
+            android:permission="apps.mosaicos.tabiti.permission.BIND_ASSISTANT"
             android:process=":engine" />
 
         <service
-            android:name=".voiceinteraction.TimtyVoiceInteractionService"
+            android:name=".voiceinteraction.TabitiVoiceInteractionService"
             android:exported="true"
             android:permission="android.permission.BIND_VOICE_INTERACTION"
             android:process=":interaction">
@@ -115,7 +309,7 @@
         </service>
 
         <service
-            android:name=".voiceinteraction.TimtyVoiceInteractionSessionService"
+            android:name=".voiceinteraction.TabitiVoiceInteractionSessionService"
             android:exported="true"
             android:permission="android.permission.BIND_VOICE_INTERACTION" />
 
@@ -153,7 +347,6 @@
             android:name=".permission.CalendarAccessActivity"
             android:excludeFromRecents="true"
             android:exported="false"
-            android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <activity
@@ -161,7 +354,7 @@
             android:excludeFromRecents="true"
             android:exported="true"
             android:noHistory="true"
-            android:permission="apps.mosaicos.timty.permission.BIND_ASSISTANT"
+            android:permission="apps.mosaicos.tabiti.permission.BIND_ASSISTANT"
             android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar" />
 
     </application>

@@ -18,10 +18,10 @@ package {
 
 // The AIDL and the binding helper, shared with the launcher.
 java_library {
-    name: "timty-client",
+    name: "tabiti-client",
     srcs: [
-        "aidl/apps/mosaicos/timty/**/*.aidl",
-        "client/java/apps/mosaicos/timty/**/*.kt",
+        "aidl/apps/mosaicos/tabiti/**/*.aidl",
+        "client/java/apps/mosaicos/tabiti/**/*.kt",
     ],
     aidl: {
         local_include_dirs: ["aidl"],
@@ -34,6 +34,7 @@ cc_library_shared {
     name: "libmosaicllm",
     srcs: ["jni/mosaic_llm_jni.cpp"],
     whole_static_libs: ["libllama_static"],
+    generated_headers: ["llama_version_header"],
     header_libs: ["jni_headers"],
     shared_libs: ["liblog"],
 
@@ -91,19 +92,88 @@ cc_library_shared {
     },
 }
 
+cc_library_shared {
+    name: "libmosaicllm_i8mm",
+    srcs: ["jni/mosaic_llm_jni.cpp"],
+    whole_static_libs: ["libllama_static_i8mm"],
+    generated_headers: ["llama_version_header"],
+    header_libs: ["jni_headers"],
+    shared_libs: ["liblog"],
+
+    sdk_version: "31",
+    stl: "c++_static",
+    rtti: true,
+    compile_multilib: "64",
+
+    cflags: [
+        "-march=armv8.2-a+dotprod+fp16+i8mm",
+        "-DMOSAIC_CPU_VARIANT=\"armv8.2-a+dotprod+fp16+i8mm\"",
+        "-Wall",
+        "-Werror",
+        "-fvisibility=hidden",
+    ],
+    cppflags: [
+        "-std=c++17",
+        "-fexceptions",
+    ],
+
+    enabled: false,
+    target: {
+        android_arm64: {
+            enabled: true,
+        },
+    },
+}
+
+cc_library_shared {
+    name: "libmosaicwhisper_i8mm",
+    srcs: ["jni/mosaic_whisper_jni.cpp"],
+    whole_static_libs: ["libwhisper_static_i8mm"],
+
+    header_libs: ["jni_headers"],
+    shared_libs: ["liblog"],
+
+    sdk_version: "31",
+    stl: "c++_static",
+    rtti: true,
+    compile_multilib: "64",
+
+    cflags: [
+        "-march=armv8.2-a+dotprod+fp16+i8mm",
+        "-DMOSAIC_CPU_VARIANT=\"armv8.2-a+dotprod+fp16+i8mm\"",
+        "-Wall",
+        "-Werror",
+        "-fvisibility=hidden",
+    ],
+    cppflags: [
+        "-std=c++17",
+        "-fexceptions",
+    ],
+
+    enabled: false,
+    target: {
+        android_arm64: {
+            enabled: true,
+        },
+    },
+}
+
 android_app {
-    name: "Timty",
-    srcs: ["java/apps/mosaicos/timty/**/*.kt"],
+    name: "Tabiti",
+    srcs: ["java/apps/mosaicos/tabiti/**/*.kt"],
     resource_dirs: ["res"],
 
-    static_libs: ["timty-client", "mosaic-model-client"],
+    static_libs: ["tabiti-client", "mosaic-model-client", "mosaic-onnxruntime-android"],
     jni_libs: [
         "libmosaicverity",
         "libmosaicllm",
+        "libmosaicllm_i8mm",
         "libmosaicwhisper",
+        "libmosaicwhisper_i8mm",
     ],
     certificate: "platform",
     system_ext_specific: true,
+    use_embedded_native_libs: true,
     sdk_version: "system_current",
     min_sdk_version: "31",
     compile_multilib: "64",
@@ -135,4 +205,51 @@ cc_library_shared {
     cflags: ["-Wall", "-Wextra", "-Werror"],
     cppflags: ["-std=c++17"],
     compile_multilib: "64",
+}
+
+java_test_host {
+    name: "TabitiToolsContractTests",
+    srcs: [
+        "tests/PerfTtsTest.kt",
+        "tests/LegacyContactMatching.kt",
+        "tests/LegacyTranscriptNormalizer.kt",
+        "java/apps/mosaicos/tabiti/tts/TtsFailurePolicy.kt",
+        "java/apps/mosaicos/tabiti/tools/SettingsSnapshot.kt",
+        "java/apps/mosaicos/tabiti/tools/CalendarTitleFilter.kt",
+        "java/apps/mosaicos/tabiti/tools/ContactMatching.kt",
+        "java/apps/mosaicos/tabiti/tools/NoteCapture.kt",
+        "java/apps/mosaicos/tabiti/tools/FastCommandParser.kt",
+        "java/apps/mosaicos/tabiti/tools/SettingsSections.kt",
+        "java/apps/mosaicos/tabiti/voice/CaptureEndpoint.kt",
+        "tests/ToolContractTest.kt",
+        "java/apps/mosaicos/tabiti/ui/NoteState.kt",
+        "tests/NoteStateTest.kt",
+        "java/apps/mosaicos/tabiti/tools/TranscriptNormalizer.kt",
+        "java/apps/mosaicos/tabiti/voice/SpeechPromptText.kt",
+        "model-api/java/app/mosaicos/models/SpeechModels.kt",
+        "tests/SpeechCommandsTest.kt",
+        "tests/SpeechModelSelectionTest.kt",
+        "java/apps/mosaicos/tabiti/tools/RequestTrust.kt",
+        "java/apps/mosaicos/tabiti/engine/AssistantRequest.kt",
+        "java/apps/mosaicos/tabiti/voiceinteraction/ScreenContextOutcome.kt",
+        "java/apps/mosaicos/tabiti/ui/OfflineEnginePolicy.kt",
+        "java/apps/mosaicos/tabiti/ui/OfflineSpeechText.kt",
+        "tests/VoiceCommandsTest.kt",
+        "java/apps/mosaicos/tabiti/tts/AnnaVoice.kt",
+        "java/apps/mosaicos/tabiti/tts/HungarianNormalizer.kt",
+        "java/apps/mosaicos/tabiti/tts/HungarianPhonemizer.kt",
+        "tests/TtsHuTest.kt",
+        "java/apps/mosaicos/tabiti/tts/TtsReadyState.kt",
+        "tests/TtsReadinessTest.kt",
+        "java/apps/mosaicos/tabiti/voice/SpeechPolicy.kt",
+        "java/apps/mosaicos/tabiti/engine/EnginePolicy.kt",
+        "java/apps/mosaicos/tabiti/ui/StatusFailures.kt",
+        "tests/PerfEngineTest.kt",
+    ],
+    static_libs: ["junit"],
+    java_resource_dirs: ["tests/data"],
+    test_suites: ["general-tests"],
+    test_options: {
+        unit_test: true,
+    },
 }

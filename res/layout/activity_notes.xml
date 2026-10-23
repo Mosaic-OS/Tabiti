@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The MosaicOS Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp">
+
+        <ImageButton
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:id="@+id/tool_screen_back"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:padding="12dp"
+            android:contentDescription="@string/assistant_guide_back"
+            android:src="@drawable/ic_assistant_back"
+            android:tint="?android:attr/textColorPrimary" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:id="@+id/tool_screen_title"
+            style="@style/AssistantBody"
+            android:layout_weight="1"
+            android:paddingStart="8dp"
+            android:textSize="22sp"
+            android:text="@string/notes_title" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/notes_viewport"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/notes_pinned_area"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/notes_pinned_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/AssistantSummary"
+                android:paddingVertical="8dp"
+                android:paddingHorizontal="16dp"
+                android:accessibilityHeading="true"
+                android:text="@string/notes_pinned_header" />
+
+            <apps.mosaicos.tabiti.ui.BoundedScrollView
+                android:id="@+id/notes_pinned_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:id="@+id/notes_pinned_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+            </apps.mosaicos.tabiti.ui.BoundedScrollView>
+
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:id="@+id/tool_screen_scroll"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:clipToPadding="false"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/notes_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/notes_list_pane"
+                    android:orientation="vertical">
+
+                    <Button
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/notes_history"
+                        style="@style/AssistantTextButton"
+                        android:text="@string/assistant_history"
+                        android:layout_marginBottom="12dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/notes_empty"
+                        style="@style/AssistantBody"
+                        android:visibility="gone"
+                        android:padding="20dp"
+                        android:text="@string/notes_empty" />
+
+                    <Button
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/notes_next"
+                        style="@style/AssistantTextButton"
+                        android:text="@string/notes_next"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/notes_list"
+                        android:orientation="vertical" />
+
+                    <Button
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/notes_previous"
+                        style="@style/AssistantTextButton"
+                        android:text="@string/notes_previous"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/notes_detail"
+                    style="@style/AssistantSection"
+                    android:visibility="gone"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/notes_date"
+                        style="@style/AssistantSummary" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/notes_body"
+                        style="@style/AssistantBody"
+                        android:layout_marginTop="16dp"
+                        android:textIsSelectable="true"
+                        android:lineSpacingExtra="4dp" />
+
+                    <Button
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/notes_copy"
+                        style="@style/AssistantModelButton"
+                        android:text="@string/notes_copy"
+                        android:layout_marginTop="24dp" />
+
+                    <Button
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/notes_share"
+                        style="@style/AssistantModelButton"
+                        android:text="@string/notes_share"
+                        android:layout_marginTop="12dp" />
+
+                    <Button
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/notes_delete"
+                        style="@style/AssistantTextButton"
+                        android:text="@string/notes_delete"
+                        android:layout_marginTop="12dp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/notes_error"
+                    style="@style/AssistantBody"
+                    android:visibility="gone"
+                    android:padding="20dp"
+                    android:text="@string/notes_unavailable" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/notes_undo_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="12dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_assistant_sheet"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/notes_deleted"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityLiveRegion="polite"
+            style="@style/AssistantBody" />
+
+        <Button
+            android:id="@+id/notes_undo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/AssistantTextButton"
+            android:text="@string/notes_undo" />
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -14,12 +14,13 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<apps.mosaicos.tabiti.ui.AssistantRootLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/assistant_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipChildren="false"
-    android:clipToPadding="false">
+    android:clipToPadding="false"
+    android:clipToOutline="false">
 
     <View
         android:id="@+id/assistant_screen_context_cue"
@@ -42,6 +43,7 @@
         android:clickable="true"
         android:clipChildren="false"
         android:clipToPadding="false"
+        android:clipToOutline="false"
         android:gravity="center_horizontal"
         android:orientation="vertical">
 
@@ -55,17 +57,17 @@
             android:outlineProvider="background"
             android:padding="15dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_timty_mark" />
+            android:src="@drawable/ic_tabiti_mark" />
 
         <FrameLayout
             android:id="@+id/assistant_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:animateLayoutChanges="true"
             android:background="@drawable/bg_assistant_sheet"
             android:clipChildren="false"
             android:clipToPadding="false"
+            android:clipToOutline="false"
             android:elevation="8dp"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
@@ -76,6 +78,9 @@
                 android:id="@+id/assistant_main_surface"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:clipToOutline="false"
                 android:orientation="vertical">
 
                 <FrameLayout
@@ -86,6 +91,7 @@
                     android:layout_marginTop="6dp"
                     android:clipChildren="false"
                     android:clipToPadding="false"
+                    android:clipToOutline="false"
                     android:visibility="gone">
 
                     <View
@@ -139,7 +145,7 @@
                             android:textColor="?android:attr/textColorPrimary"
                             android:textSize="15sp" />
 
-                        <apps.mosaicos.timty.ui.BoundedScrollView
+                        <apps.mosaicos.tabiti.ui.BoundedScrollView
                             android:id="@+id/assistant_voice_answer_scroll"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -149,18 +155,36 @@
                             android:scrollbars="vertical"
                             android:visibility="gone">
 
-                            <TextView
-                                android:id="@+id/assistant_voice_answer"
+                            <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:lineSpacingExtra="3dp"
-                                android:paddingStart="8dp"
-                                android:paddingEnd="8dp"
-                                android:textColor="?android:attr/textColorPrimary"
-                                android:textIsSelectable="true"
-                                android:textSize="15sp" />
+                                android:orientation="vertical">
 
-                        </apps.mosaicos.timty.ui.BoundedScrollView>
+                                <TextView
+                                    android:id="@+id/assistant_voice_question"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:paddingHorizontal="8dp"
+                                    android:paddingBottom="12dp"
+                                    android:textColor="?android:attr/colorAccent"
+                                    android:textStyle="bold"
+                                    android:textIsSelectable="true"
+                                    android:textSize="15sp" />
+
+                                <TextView
+                                    android:id="@+id/assistant_voice_answer"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:lineSpacingExtra="3dp"
+                                    android:paddingStart="8dp"
+                                    android:paddingEnd="8dp"
+                                    android:textColor="?android:attr/textColorPrimary"
+                                    android:textIsSelectable="true"
+                                    android:textSize="15sp" />
+
+                            </LinearLayout>
+
+                        </apps.mosaicos.tabiti.ui.BoundedScrollView>
 
                     </FrameLayout>
 
@@ -259,7 +283,7 @@
 
                 </LinearLayout>
 
-                <apps.mosaicos.timty.ui.BoundedScrollView
+                <apps.mosaicos.tabiti.ui.BoundedScrollView
                     android:id="@+id/assistant_answer_scroll"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -269,18 +293,36 @@
                     android:scrollbars="vertical"
                     android:visibility="gone">
 
-                    <TextView
-                        android:id="@+id/assistant_answer"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:lineSpacingExtra="3dp"
-                        android:paddingStart="8dp"
-                        android:paddingEnd="8dp"
-                        android:textColor="?android:attr/textColorPrimary"
-                        android:textIsSelectable="true"
-                        android:textSize="15sp" />
+                        android:orientation="vertical">
 
-                </apps.mosaicos.timty.ui.BoundedScrollView>
+                        <TextView
+                            android:id="@+id/assistant_question"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingHorizontal="8dp"
+                            android:paddingBottom="12dp"
+                            android:textColor="?android:attr/colorAccent"
+                            android:textStyle="bold"
+                            android:textIsSelectable="true"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/assistant_answer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineSpacingExtra="3dp"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:textIsSelectable="true"
+                            android:textSize="15sp" />
+
+                    </LinearLayout>
+
+                </apps.mosaicos.tabiti.ui.BoundedScrollView>
 
                 <TextView
                     android:id="@+id/assistant_disclaimer"
@@ -317,6 +359,24 @@
                         android:textSize="14sp"
                         android:visibility="gone" />
 
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <ImageButton
+                        android:id="@+id/assistant_read_answer"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/assistant_read_answer"
+                        android:padding="9dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_assistant_speaker"
+                        android:tint="?android:attr/textColorSecondary"
+                        android:visibility="gone" />
+
             </LinearLayout>
 
                 <LinearLayout
@@ -325,20 +385,116 @@
                     android:layout_height="wrap_content"
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
-                    android:paddingTop="8dp">
+                    android:paddingHorizontal="8dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
 
-                    <TextView
-                        android:id="@+id/assistant_model_status"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:text="@string/assistant_model_absent" />
+                        android:minHeight="64dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                    <Button
-                        android:id="@+id/assistant_manage_models"
-                        android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/assistant_setup_chat_title"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                android:text="@string/assistant_setup_chat" />
+
+                            <TextView
+                                android:id="@+id/assistant_model_status"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/assistant_manage_models"
+                            style="@style/AssistantModelButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/assistant_setup_download" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/assistant_manage_models" />
+                        android:minHeight="64dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/assistant_setup_voice_title"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/assistant_setup_voice_status"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/assistant_setup_voice_action"
+                            style="@style/AssistantModelButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/assistant_setup_download" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="64dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/assistant_setup_default_title"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                android:text="@string/assistant_setup_default" />
+
+                            <TextView
+                                android:id="@+id/assistant_setup_default_status"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/assistant_setup_default_action"
+                            style="@style/AssistantModelButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/assistant_setup_choose" />
+                    </LinearLayout>
 
                 </LinearLayout>
 
@@ -355,51 +511,71 @@
                     android:id="@+id/assistant_history_header"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="48dp"
-                    android:orientation="horizontal">
+                    android:orientation="vertical">
 
-                    <ImageButton
-                        android:id="@+id/assistant_history_back"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="?android:attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="@string/assistant_history_back"
-                        android:padding="13dp"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/ic_assistant_back"
-                        android:tint="?android:attr/textColorSecondary" />
-
-                    <TextView
-                        android:layout_width="0dp"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/assistant_history"
-                        android:textColor="?android:attr/textColorPrimary"
-                        android:textSize="20sp" />
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal">
 
-                    <Button
-                        android:id="@+id/assistant_history_clear"
-                        style="?android:attr/borderlessButtonStyle"
-                        android:layout_width="wrap_content"
+                        <ImageButton
+                            android:id="@+id/assistant_history_back"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="?android:attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="@string/assistant_history_back"
+                            android:padding="13dp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_assistant_back"
+                            android:tint="?android:attr/textColorSecondary" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="@string/assistant_history"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:textSize="20sp" />
+
+                        <ImageButton
+                            android:id="@+id/assistant_history_close"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="?android:attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="@string/assistant_close"
+                            android:padding="15dp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_assistant_close"
+                            android:tint="?android:attr/textColorSecondary" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:enabled="false"
-                        android:minHeight="44dp"
-                        android:text="@string/assistant_history_clear"
-                        android:textAllCaps="false"
-                        android:textColor="?android:attr/colorAccent"
-                        android:textSize="14sp" />
+                        android:gravity="end"
+                        android:orientation="horizontal">
 
-                    <ImageButton
-                        android:id="@+id/assistant_history_close"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="?android:attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="@string/assistant_close"
-                        android:padding="15dp"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/ic_assistant_close"
-                        android:tint="?android:attr/textColorSecondary" />
+                        <Button
+                            android:id="@+id/assistant_history_notes"
+                            style="@style/AssistantTextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/notes_title" />
+
+                        <Button
+                            android:id="@+id/assistant_history_clear"
+                            style="@style/AssistantTextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:enabled="false"
+                            android:text="@string/assistant_history_clear" />
+
+                    </LinearLayout>
 
                 </LinearLayout>
 
@@ -412,10 +588,12 @@
                         android:id="@+id/assistant_history_loading"
                         style="?android:attr/progressBarStyleSmall"
                         android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:maxHeight="48dp"
                         android:layout_gravity="center" />
 
-                    <apps.mosaicos.timty.ui.BoundedScrollView
+                    <apps.mosaicos.tabiti.ui.BoundedScrollView
                         android:id="@+id/assistant_history_list_scroll"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -432,9 +610,9 @@
                             android:orientation="vertical"
                             android:showDividers="middle" />
 
-                    </apps.mosaicos.timty.ui.BoundedScrollView>
+                    </apps.mosaicos.tabiti.ui.BoundedScrollView>
 
-                    <apps.mosaicos.timty.ui.BoundedScrollView
+                    <apps.mosaicos.tabiti.ui.BoundedScrollView
                         android:id="@+id/assistant_history_detail_scroll"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -488,7 +666,7 @@
 
                         </LinearLayout>
 
-                    </apps.mosaicos.timty.ui.BoundedScrollView>
+                    </apps.mosaicos.tabiti.ui.BoundedScrollView>
 
                 </FrameLayout>
 
@@ -496,4 +674,4 @@
 
         </FrameLayout>
     </LinearLayout>
-</FrameLayout>
+</apps.mosaicos.tabiti.ui.AssistantRootLayout>

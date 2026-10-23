@@ -16,13 +16,43 @@
 -->
 <resources>
     <string name="assistant_manage_models">Offline modellek kezelése</string>
-    <string name="assistant_model_absent">A Timty használatához telepítsen egy offline modellt. A modelleket a MosaicStore kezeli. A beszélgetések ezen az eszközön maradnak.</string>
+    <string name="assistant_model_absent">A gépelt válaszokhoz csevegőmodell szükséges.</string>
     <string name="assistant_model_downloading">Offline modell letöltése a MosaicStore-ban.</string>
     <string name="assistant_model_verifying">Offline modell importálása vagy ellenőrzése folyamatban.</string>
     <string name="assistant_model_incompatible">Az offline modellkatalógus vagy a motor nem kompatibilis.</string>
-    <string name="assistant_model_corrupt">Az offline modell karanténba került. Az újrapróbálkozáshoz importálja újra a MosaicStore-ban.</string>
-    <string name="assistant_model_ready">Az offline csevegőmodell készen áll. A beszédhez külön, opcionális modell szükséges.</string>
+    <string name="assistant_model_corrupt">A modell javításra szorul a MosaicStore-ban.</string>
+    <string name="assistant_model_ready">A csevegőmodell kész. A hangbevitel opcionális.</string>
     <string name="assistant_model_unavailable">Az offline modelltároló nem érhető el.</string>
-    <string name="assistant_speech_absent">A mikrofon használatához telepítse az opcionális beszédmodellt a MosaicStore-ban. A gépelt csevegés csevegőmodellel továbbra is elérhető marad.</string>
+    <string name="assistant_speech_absent">
+        Hangbevitelhez telepítsen angol modellt a MosaicStore-ban. Gépelni továbbra is tud.
+    </string>
     <string name="assistant_chat_model_changed">A csevegőmodell megváltozott. Kezdjen új beszélgetést.</string>
+    <string name="assistant_setup_chat">Csevegőmodell</string>
+    <string name="assistant_setup_voice">Hangbevitel: %1$s · opcionális</string>
+    <string name="assistant_setup_default">Alapértelmezett asszisztens</string>
+    <string name="assistant_setup_ready">Kész</string>
+    <string name="assistant_setup_optional_ready">Kész · opcionális</string>
+    <string name="assistant_setup_default_needed">Nincs kiválasztva · gépelni így is lehet</string>
+    <string name="assistant_setup_download">Letöltés</string>
+    <string name="assistant_setup_choose">Kiválasztás</string>
+    <string name="assistant_voice_needed">
+        A hangbevitel opcionális, de a használatához modell szükséges. A beállításhoz koppintson ide.
+    </string>
+    <string name="assistant_error_model_missing">
+        A csevegőmodell hiányzik, vagy még nem áll készen. A beállítás befejezéséhez nyissa meg a MosaicStore-t.
+    </string>
+    <string name="assistant_error_model_repair">
+        A modell nem tölthető be biztonságosan. Nyissa meg a MosaicStore-t, töltse le újra, vagy válasszon
+        kompatibilis modellt.
+    </string>
+    <string name="assistant_error_no_speech">
+        Nem hallható beszéd. Próbálja újra a hangbevitelt, vagy gépelje be a kérdését.
+    </string>
+    <string name="assistant_error_mic_permission">
+        A hangbevitelhez mikrofonengedély szükséges. Engedélyezze az alkalmazás engedélyeinél, vagy gépelje be a
+        kérdését.
+    </string>
+    <string name="assistant_error_context_full">
+        Ez a beszélgetés megtelt. Kezdjen új beszélgetést, majd küldje el újra a kérdését.
+    </string>
 </resources>

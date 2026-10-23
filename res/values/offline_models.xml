@@ -16,13 +16,38 @@
 -->
 <resources>
     <string name="assistant_manage_models">Manage offline models</string>
-    <string name="assistant_model_absent">Install an offline model to use Timty. Models are managed by MosaicStore. Your conversations stay on this device.</string>
+    <string name="assistant_model_absent">A chat model is needed for typed answers.</string>
     <string name="assistant_model_downloading">Offline model downloading in MosaicStore.</string>
     <string name="assistant_model_verifying">Offline model import or verification in progress.</string>
     <string name="assistant_model_incompatible">The offline model catalog or engine is incompatible.</string>
-    <string name="assistant_model_corrupt">The offline model is quarantined. Re-import it in MosaicStore to retry.</string>
-    <string name="assistant_model_ready">Offline chat model ready. Speech is a separate optional model.</string>
+    <string name="assistant_model_corrupt">Model needs repair in MosaicStore.</string>
+    <string name="assistant_model_ready">Chat model ready. Voice input is optional.</string>
     <string name="assistant_model_unavailable">Offline model storage is unavailable.</string>
-    <string name="assistant_speech_absent">Install the optional speech model in MosaicStore to use the microphone. Typed chat remains available with a chat model.</string>
+    <string name="assistant_speech_absent">
+        For voice input, install an English model in MosaicStore. You can still type.
+    </string>
     <string name="assistant_chat_model_changed">Chat model changed. Start a new conversation.</string>
+    <string name="assistant_setup_chat">Chat model</string>
+    <string name="assistant_setup_voice">Voice input: %1$s · optional</string>
+    <string name="assistant_setup_default">Default assistant</string>
+    <string name="assistant_setup_ready">Ready</string>
+    <string name="assistant_setup_optional_ready">Ready · optional</string>
+    <string name="assistant_setup_default_needed">Not selected · typing still works</string>
+    <string name="assistant_setup_download">Download</string>
+    <string name="assistant_setup_choose">Choose</string>
+    <string name="assistant_voice_needed">Voice input is optional and needs a model. Tap to set up.</string>
+    <string name="assistant_error_model_missing">
+        The chat model is missing or not ready. Open MosaicStore to finish setup.
+    </string>
+    <string name="assistant_error_model_repair">
+        The model could not be loaded safely. Open MosaicStore to download it again or choose a compatible
+        model.
+    </string>
+    <string name="assistant_error_no_speech">No speech was heard. Try voice input again or type your question.</string>
+    <string name="assistant_error_mic_permission">
+        Voice input needs microphone permission. Allow it in app permissions, or type your question.
+    </string>
+    <string name="assistant_error_context_full">
+        This conversation is full. Start a new conversation, then send your question again.
+    </string>
 </resources>

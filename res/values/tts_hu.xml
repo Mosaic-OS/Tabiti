@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The MosaicOS Project; SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="tts_anna_label">Tabiti’s built-in Anna voice</string>
+    <string name="tts_download_hungarian">Download Tabiti’s Anna voice in MosaicStore</string>
+    <string name="tts_unavailable">Could not open the Hungarian voice output download in MosaicStore.</string>
+    <string name="tts_sample">Welcome. Tabiti reads text aloud in Hungarian.</string>
+    <string name="tts_anna_unavailable">Tabiti’s built-in Anna voice is installed but currently unavailable.</string>
+    <string name="tts_anna_fallback">
+        Tabiti’s built-in Anna voice is installed but currently unavailable. Hungarian voice output uses another
+        installed app: %1$s.
+    </string>
+</resources>

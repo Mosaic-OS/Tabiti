@@ -18,4 +18,6 @@
     <color name="assistant_action_bg">@android:color/system_accent1_100</color>
     <color name="assistant_action_fg">@android:color/system_accent1_800</color>
     <color name="assistant_surface_outline">#FF000000</color>
+    <!-- One deep red keeps the white trash icon readable in light and dark themes. -->
+    <color name="note_swipe_delete">#FFD32F2F</color>
 </resources>

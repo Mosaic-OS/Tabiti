@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The MosaicOS Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources>
+    <string name="voice_missing_hungarian">
+        Nem érhető el magyar felolvasó hang. A Tabiti beépített Anna felolvasó hangját a MosaicStore > Offline
+        modellek > Magyar felolvasó hang menüben töltheti le vagy ellenőrizheti.
+    </string>
+    <string name="voice_missing_english">
+        Nem érhető el offline angol felolvasó hang. Ellenőrizze a GrapheneOS Speech Services alkalmazást, vagy
+        egy másik telepített, kikapcsolt hálózati engedélyű beszédmotort.
+    </string>
+    <string name="voice_read_failed">
+        A felolvasás nem folytatható. Ellenőrizze az offline felolvasó hangot és a beszédmotor hálózati
+        engedélyét.
+    </string>
+    <string name="voice_checking">Offline felolvasó hangok ellenőrzése…</string>
+    <string name="voice_engine_english">Angol felolvasó hang: %1$s</string>
+    <string name="voice_engine_hungarian">Magyar felolvasó hang: %1$s</string>
+    <string name="voice_hungarian_fallback">
+        A magyar felolvasást egy másik telepített alkalmazás végzi: %1$s. A Tabiti beépített Anna felolvasó
+        hangja a MosaicStore > Offline modellek > Magyar felolvasó hang menüben érhető el.
+    </string>
+</resources>

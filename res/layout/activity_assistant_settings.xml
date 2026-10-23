@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The MosaicOS Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp">
+
+        <ImageButton
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:id="@+id/tool_screen_back"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:padding="12dp"
+            android:contentDescription="@string/assistant_guide_back"
+            android:src="@drawable/ic_assistant_back"
+            android:tint="?android:attr/textColorPrimary" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:id="@+id/tool_screen_title"
+            style="@style/AssistantBody"
+            android:layout_weight="1"
+            android:paddingStart="8dp"
+            android:textSize="22sp"
+            android:text="@string/tools_settings_title" />
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:id="@+id/tool_screen_scroll"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settings_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/AssistantSection"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/AssistantSectionTitle"
+                    android:text="@string/settings_models_title" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/AssistantSummary"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/settings_models_summary" />
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/settings_models"
+                    style="@style/AssistantModelButton"
+                    android:text="@string/tools_offline_models"
+                    android:layout_marginTop="16dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/AssistantSection"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/AssistantSectionTitle"
+                    android:text="@string/settings_voice_title" />
+
+                <Switch
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/settings_read_answers"
+                    style="@style/AssistantOptInSwitch"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/settings_read_answers" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/AssistantSummary"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/settings_read_answers_summary" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/settings_tts_english"
+                    style="@style/AssistantSummary"
+                    android:layout_marginTop="16dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/settings_tts_hungarian"
+                    style="@style/AssistantSummary"
+                    android:layout_marginTop="12dp" />
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/settings_tts_download"
+                    style="@style/AssistantModelButton"
+                    android:text="@string/tts_download_hungarian"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/AssistantSection"
+                android:orientation="vertical">
+
+                <Switch
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/settings_faster_answers"
+                    style="@style/AssistantOptInSwitch"
+                    android:text="@string/tools_faster_answers" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/AssistantSummary"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/tools_faster_answers_summary" />
+
+            </LinearLayout>
+
+            <include
+                android:id="@+id/settings_contacts"
+                layout="@layout/item_assistant_preference" />
+
+            <include
+                android:id="@+id/settings_calls"
+                layout="@layout/item_assistant_preference" />
+
+            <include
+                android:id="@+id/settings_calendar"
+                layout="@layout/item_assistant_preference" />
+
+            <TextView
+                style="@style/AssistantSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:text="@string/calendar_access_summary" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

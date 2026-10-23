@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The MosaicOS Project; SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="tts_anna_label">A Tabiti beépített Anna felolvasó hangja</string>
+    <string name="tts_download_hungarian">A Tabiti Anna felolvasó hangjának letöltése a MosaicStore-ból</string>
+    <string name="tts_unavailable">Nem sikerült megnyitni a magyar felolvasó hang letöltését a MosaicStore-ban.</string>
+    <string name="tts_sample">Üdvözlöm! A Tabiti magyarul olvassa fel Önnek a szöveget.</string>
+    <string name="tts_anna_unavailable">
+        A Tabiti beépített Anna felolvasó hangja telepítve van, de jelenleg nem érhető el.
+    </string>
+    <string name="tts_anna_fallback">
+        A Tabiti beépített Anna felolvasó hangja telepítve van, de jelenleg nem érhető el. A magyar felolvasást
+        egy másik telepített alkalmazás végzi: %1$s.
+    </string>
+</resources>

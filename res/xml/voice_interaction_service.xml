@@ -15,8 +15,9 @@
      limitations under the License.
 -->
 <voice-interaction-service xmlns:android="http://schemas.android.com/apk/res/android"
-    android:recognitionService="apps.mosaicos.timty.voiceinteraction.UnavailableRecognitionService"
-    android:sessionService="apps.mosaicos.timty.voiceinteraction.TimtyVoiceInteractionSessionService"
+    android:settingsActivity="apps.mosaicos.tabiti.ui.AssistantSettingsActivity"
+    android:recognitionService="apps.mosaicos.tabiti.voiceinteraction.UnavailableRecognitionService"
+    android:sessionService="apps.mosaicos.tabiti.voiceinteraction.TabitiVoiceInteractionSessionService"
     android:supportsAssist="true"
     android:usesAssistData="true"
     android:usesAssistScreenshots="false"

@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Timty</string>
+    <string name="app_name">Tabiti</string>
 
     <!-- Shown while the microphone is open. [CHAR_LIMIT=50] -->
     <string name="voice_listening">Listening&#8230;</string>
     <!-- Shown after speech ends, while the words are being turned into text. [CHAR_LIMIT=50] -->
-    <string name="voice_working">One moment&#8230;</string>
+    <string name="voice_working">Transcribing…</string>
     <!-- Shown after transcription while the assistant prepares its answer. [CHAR_LIMIT=50] -->
-    <string name="voice_thinking">Working on your answer&#8230;</string>
+    <string name="voice_thinking">Working…</string>
 
     <!-- Hint in the assistant input field. [CHAR_LIMIT=50] -->
-    <string name="assistant_hint">Ask Timty</string>
+    <string name="assistant_hint">Ask Tabiti</string>
     <!-- Accessibility label for the dictation button. [CHAR_LIMIT=NONE] -->
-    <string name="assistant_mic">Ask by voice</string>
+    <string name="assistant_mic">Voice input</string>
     <!-- Shown under answers produced without consulting the device. [CHAR_LIMIT=80] -->
     <string name="assistant_disclaimer">Offline answer, may be inaccurate</string>
     <!-- Fallback label for the button that carries out a proposed action. [CHAR_LIMIT=30] -->
@@ -20,7 +20,7 @@
     <!-- Shown when the assistant could not answer at all. [CHAR_LIMIT=60] -->
     <string name="assistant_unavailable">The assistant is not available right now</string>
     <!-- Shown when no app on the device can carry out an action. [CHAR_LIMIT=60] -->
-    <string name="assistant_action_failed">Nothing on this phone could do that</string>
+    <string name="assistant_action_failed">Could not open the requested action.</string>
     <!-- Shown when an action was refused for lack of a permission. [CHAR_LIMIT=60] -->
     <string name="assistant_action_denied">Not allowed to do that</string>
     <!-- Accessibility label for the close button. [CHAR_LIMIT=NONE] -->
@@ -28,7 +28,10 @@
     <!-- Accessibility label for the voice-mode close button. [CHAR_LIMIT=NONE] -->
     <string name="assistant_close">Close assistant</string>
     <!-- Accessibility label for the assistant icon. [CHAR_LIMIT=NONE] -->
-    <string name="assistant_bubble_description">Timty. Press and hold to open history, or tap to talk again in voice mode.</string>
+    <string name="assistant_bubble_description">
+        Tabiti. In typed mode, tap to open settings or press and hold to open history. In voice mode, tap to
+        talk again.
+    </string>
     <!-- Confirmation after a long press clears the conversation. [CHAR_LIMIT=60] -->
     <string name="assistant_context_cleared">Assistant context cleared</string>
     <!-- Accessibility label for the send button. [CHAR_LIMIT=NONE] -->
@@ -42,7 +45,7 @@
     <!-- Accessibility label for returning from a history detail. [CHAR_LIMIT=NONE] -->
     <string name="assistant_history_back_to_list">Back to history</string>
     <!-- Label for deleting every saved history entry. [CHAR_LIMIT=20] -->
-    <string name="assistant_history_clear">Clear</string>
+    <string name="assistant_history_clear">Clear all</string>
     <!-- Accessibility label for deleting one saved history entry. [CHAR_LIMIT=NONE] -->
     <string name="assistant_history_delete">Delete history entry</string>
     <!-- Accessibility label identifying the saved history entry being deleted. [CHAR_LIMIT=NONE] -->
@@ -57,4 +60,115 @@
     <string name="assistant_history_clear_failed">Couldn&#8217;t clear history</string>
     <!-- Shown when one saved history entry could not be deleted. [CHAR_LIMIT=60] -->
     <string name="assistant_history_delete_failed">Couldn&#8217;t delete history entry</string>
+    <string name="assistant_guide_back">Back</string>
+    <string name="tools_unavailable">This feature is unavailable right now.</string>
+    <string name="tools_expired">This choice expired. Please ask again.</string>
+    <string name="tools_handoff">Opening the requested screen.</string>
+    <string name="tools_input_too_long">
+        This request is too long. Please use at most 512 characters, or an explicit note command.
+    </string>
+    <string name="tools_permission_retry">Permission granted. Please repeat your request.</string>
+    <string name="tools_settings_title">Tabiti settings</string>
+    <string name="tools_english">English</string>
+    <string name="tools_offline_models">Open MosaicStore > Offline models</string>
+    <string name="tools_granted">Allowed</string>
+    <string name="tools_not_granted">Not allowed</string>
+    <string name="tools_consent_needed">Consent required</string>
+    <string name="contacts_choose_call">Choose a contact and number to call</string>
+    <string name="contacts_choose_chat">Choose a contact for the chat</string>
+    <string name="contacts_current_profile">Current profile</string>
+    <string name="contacts_read_permission">Contacts permission</string>
+    <string name="contacts_call_permission">Phone call permission</string>
+    <string name="contacts_read_consent">
+        Allow Tabiti to look up contacts in this profile for calls and chats? Names and phone choices are
+        shown before ambiguous actions.
+    </string>
+    <string name="contacts_call_consent">
+        Allow Tabiti to start ordinary calls? With Contacts permission and consent, a strong single contact
+        match with one eligible number can start immediately. Other matches need your choice. Actions suggested
+        from screen text need a tap. Emergency numbers open the dialer.
+    </string>
+    <string name="contacts_denied">
+        Contacts or phone call permission or consent is missing. You can manage these in Tabiti settings.
+    </string>
+    <string name="contacts_call_starting">Starting the call.</string>
+    <string name="contacts_dial_handoff">Opening the dialer. Please place the call there.</string>
+    <string name="contacts_international_required">
+        This contact needs a valid international phone number for WhatsApp.
+    </string>
+    <string name="contacts_app_only">Opening the app. Please choose the conversation there.</string>
+    <string name="calendar_permission">Calendar permission</string>
+    <string name="calendar_open_editor">Open calendar event</string>
+    <string name="calendar_save_in_app">
+        Please review and save changes in your calendar app. Prefilled changes may not be supported.
+    </string>
+    <string name="media_title">Music</string>
+    <string name="media_unconfirmed">Playback or search request handed off.</string>
+    <string name="media_no_session">No usable session for that app. Open it and start playback there.</string>
+    <string name="media_choose_session">Choose a playback session</string>
+    <string name="media_session_number">Session %1$d</string>
+    <string name="notes_title">Notes</string>
+    <string name="notes_empty">No notes yet.</string>
+    <string name="notes_copy">Copy</string>
+    <string name="notes_share">Share</string>
+    <string name="notes_delete">Delete note</string>
+    <string name="notes_delete_confirm">Delete this note? This cannot be undone.</string>
+    <string name="notes_unavailable">Notes could not be opened or saved. Existing notes were kept.</string>
+    <string name="notes_saved">Note saved.</string>
+    <string name="notes_capture_help">
+        Start with “make a note: …”, “note that …”, “jegyezd fel: …” or “jegyzet: …”. The remaining text is
+        saved exactly.
+    </string>
+    <string name="notes_too_long">
+        The note was not saved. Use at most 8,192 characters without NUL characters, nothing is silently
+        shortened.
+    </string>
+    <string name="notes_previous">Newer notes</string>
+    <string name="notes_next">Older notes</string>
+    <string name="tools_action_ready">Tap the action below to continue.</string>
+    <string name="assistant_read_answer">Read answer aloud</string>
+    <string name="assistant_stop_reading">Stop reading</string>
+    <string name="tools_faster_answers">Faster answers</string>
+    <string name="tools_faster_answers_summary">
+        Prepares the model for this phone\'s processor. Uses more memory while Tabiti is active.
+    </string>
+    <string name="fast_time_result">The local time is %1$s.</string>
+    <string name="fast_calculation_result">The result is %1$s.</string>
+    <string name="fast_conversion_result">%1$s %2$s is %3$s %4$s.</string>
+    <string name="fast_command_unavailable">Your request could not be completed.</string>
+    <string name="fast_choose_app">Choose an app</string>
+    <string name="assistant_preparing">Preparing the model…</string>
+    <string name="assistant_retry">Try again</string>
+    <string name="assistant_new_conversation">Start a new conversation</string>
+    <string name="assistant_app_permissions">Open app permissions</string>
+    <string name="assistant_example_timer">Set a timer for 5 minutes</string>
+    <string name="assistant_example_note">Note: buy bread</string>
+    <string name="assistant_example_calendar">Find my events today</string>
+    <string name="assistant_example_call">Call Anna</string>
+    <string name="calendar_read_events">Read events</string>
+    <string name="calendar_access_summary">
+        Read events needs calendar access. To create or edit, Tabiti opens your calendar app, review and save
+        there.
+    </string>
+    <string name="assistant_history_clear_confirm">Clear all History entries? This cannot be undone.</string>
+    <string name="assistant_history_delete_confirm">Delete this History entry? This cannot be undone.</string>
+    <string name="assistant_history_delete_action">Delete</string>
+    <string name="notes_pin">Pin note</string>
+    <string name="notes_unpin">Unpin note</string>
+    <string name="notes_pinned_header">Pinned</string>
+    <string name="notes_pinned">Pinned</string>
+    <string name="notes_undo">Undo</string>
+    <plurals name="notes_deleted">
+        <item quantity="one">%1$d note deleted</item>
+        <item quantity="other">%1$d notes deleted</item>
+    </plurals>
+    <string name="settings_models_title">Offline models</string>
+    <string name="settings_models_summary">
+        Tabiti’s chat, speech recognition and voice models are downloaded and managed in MosaicStore.
+    </string>
+    <string name="settings_voice_title">Voice output</string>
+    <string name="settings_read_answers">Read answers aloud automatically</string>
+    <string name="settings_read_answers_summary">
+        Answers to spoken questions are always read aloud. Turn this on to also hear answers to typed questions.
+    </string>
 </resources>

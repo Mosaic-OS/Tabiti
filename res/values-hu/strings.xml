@@ -1,25 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Tabiti</string>
     <string name="voice_listening">Figyelek&#8230;</string>
-    <string name="voice_working">Egy pillanat&#8230;</string>
-    <string name="voice_thinking">Dolgozom a válaszon&#8230;</string>
-    <string name="assistant_hint">Kérdezzen a Timtytől</string>
-    <string name="assistant_mic">Kérdezzen beszéddel</string>
+    <string name="voice_working">Beszéd átírása…</string>
+    <string name="voice_thinking">Feldolgozás…</string>
+    <string name="assistant_hint">Kérdezzen a Tabititól</string>
+    <string name="assistant_mic">Hangbevitel</string>
     <string name="assistant_disclaimer">Offline válasz, pontatlan lehet</string>
     <string name="assistant_open">Megnyitás</string>
-    <string name="assistant_unavailable">Az asszistens jelenleg nem érhető el</string>
-    <string name="assistant_action_failed">Ezen a telefonon semmi sem képes erre</string>
+    <string name="assistant_unavailable">Az asszisztens jelenleg nem érhető el</string>
+    <string name="assistant_action_failed">Nem sikerült megnyitni a kért műveletet.</string>
     <string name="assistant_action_denied">Nem engedélyezett művelet</string>
     <string name="assistant_dismiss">Vesse el a választ. Nyomja meg és tartsa lenyomva a beszélgetés törléséhez.</string>
     <string name="assistant_close">Az asszisztens bezárása</string>
-    <string name="assistant_bubble_description">Timty. Nyomja meg és tartsa lenyomva az előzmények megnyitásához, vagy koppintson rá, ha újra beszélni szeretne hangalapú módban.</string>
+    <string name="assistant_bubble_description">
+        Tabiti. Gépelt módban koppintson rá a beállításokhoz, vagy tartsa lenyomva az előzmények megnyitásához.
+        Hangos módban koppintson rá, ha újra beszélni szeretne.
+    </string>
     <string name="assistant_context_cleared">Az asszisztens kontextusa törölve</string>
     <string name="assistant_send">Küldés</string>
     <string name="assistant_done">Kész.</string>
     <string name="assistant_history">Előzmények</string>
     <string name="assistant_history_back">Vissza az asszisztenshez</string>
     <string name="assistant_history_back_to_list">Vissza az előzményekhez</string>
-    <string name="assistant_history_clear">Törlés</string>
+    <string name="assistant_history_clear">Összes törlése</string>
     <string name="assistant_history_delete">Előzmény törlése</string>
     <string name="assistant_history_delete_named">%1$s előzmény törlése</string>
     <string name="assistant_history_empty">Még nincs előzmény</string>
@@ -27,4 +31,135 @@
     <string name="assistant_history_answer">Válasz</string>
     <string name="assistant_history_clear_failed">Nem lehetett törölni az előzményeket</string>
     <string name="assistant_history_delete_failed">Nem lehetett törölni az előzményt</string>
+    <string name="assistant_guide_back">Vissza</string>
+    <string name="tools_unavailable">Ez a funkció jelenleg nem érhető el.</string>
+    <string name="tools_expired">Ez a választási lehetőség lejárt. Kérjük, ismételje meg a kérést.</string>
+    <string name="tools_handoff">
+        A kért képernyő megnyitása folyamatban van, a művelet befejezése nincs megerősítve.
+    </string>
+    <string name="tools_input_too_long">
+        Ez a kérés túl hosszú. Kérjük, legfeljebb 512 karaktert használjon, vagy kezdje a bevitelt
+        jegyzetelési paranccsal.
+    </string>
+    <string name="tools_permission_retry">Az engedély megadva. Kérjük, ismételje meg a kérését.</string>
+    <string name="tools_settings_title">Tabiti beállításai</string>
+    <string name="tools_english">Angol</string>
+    <string name="tools_offline_models">MosaicStore > Offline modellek megnyitása</string>
+    <string name="tools_granted">Engedélyezve</string>
+    <string name="tools_not_granted">Nincs engedélyezve</string>
+    <string name="tools_consent_needed">Hozzájárulás szükséges</string>
+    <string name="contacts_choose_call">Válassza ki a hívandó névjegyet és telefonszámot</string>
+    <string name="contacts_choose_chat">Válassza ki a beszélgetés névjegyét</string>
+    <string name="contacts_current_profile">Jelenlegi profil</string>
+    <string name="contacts_read_permission">Névjegyek hozzáférési engedélye</string>
+    <string name="contacts_call_permission">Telefonhívási engedély</string>
+    <string name="contacts_read_consent">
+        Engedélyezi, hogy a Tabiti hívásokhoz és beszélgetésekhez névjegyeket keressen ebben a profilban?
+        Bizonytalan találat esetén Ön választhatja ki a névjegyet és a számot.
+    </string>
+    <string name="contacts_call_consent">
+        Engedélyezi, hogy a Tabiti normál telefonhívásokat indítson? Névjegy-hozzáférési engedéllyel és
+        hozzájárulással egyetlen, nagy bizonyosságú névjegytalálat és egy megfelelő szám esetén a hívás azonnal
+        elindulhat. Más esetben Önnek kell választania. A képernyőszövegből javasolt műveletekhez koppintás
+        szükséges. Segélyhívó szám esetén a tárcsázó nyílik meg.
+    </string>
+    <string name="contacts_denied">
+        Hiányzik a névjegyekhez való hozzáférés vagy a telefonhívás engedélye, illetve az Ön hozzájárulása.
+        Ezeket a Tabiti beállításaiban kezelheti.
+    </string>
+    <string name="contacts_call_starting">
+        Hívás indítása.
+    </string>
+    <string name="contacts_dial_handoff">
+        A tárcsázó megnyitása folyamatban van. Kérjük, ott indítsa el a hívást.
+    </string>
+    <string name="contacts_international_required">
+        A WhatsApp megnyitásához ezen a névjegyen érvényes nemzetközi telefonszám szükséges.
+    </string>
+    <string name="contacts_app_only">
+        Az alkalmazás megnyitása folyamatban van. Kérjük, ott válassza ki a beszélgetést.
+    </string>
+    <string name="calendar_permission">Naptár-hozzáférési engedély</string>
+    <string name="calendar_open_editor">Naptáresemény megnyitása</string>
+    <string name="calendar_save_in_app">
+        Kérjük, ellenőrizze és mentse a módosításokat a naptáralkalmazásban. Előfordulhat, hogy az
+        alkalmazás nem támogatja az előre kitöltött módosításokat.
+    </string>
+    <string name="media_title">Zene</string>
+    <string name="media_unconfirmed">
+        A lejátszási vagy keresési kérés továbbítva.
+    </string>
+    <string name="media_no_session">
+        Ehhez az alkalmazáshoz nincs használható lejátszási munkamenet. Kérjük, nyissa meg az alkalmazást,
+        és indítsa el benne a lejátszást.
+    </string>
+    <string name="media_choose_session">Válasszon lejátszási munkamenetet</string>
+    <string name="media_session_number">%1$d. munkamenet</string>
+    <string name="notes_title">Jegyzetek</string>
+    <string name="notes_empty">Még nincsenek jegyzetek.</string>
+    <string name="notes_copy">Másolás</string>
+    <string name="notes_share">Megosztás</string>
+    <string name="notes_delete">Jegyzet törlése</string>
+    <string name="notes_delete_confirm">Törli ezt a jegyzetet? A művelet nem vonható vissza.</string>
+    <string name="notes_unavailable">
+        A jegyzetek nem nyithatók meg vagy nem menthetők. A meglévő jegyzetek megmaradtak.
+    </string>
+    <string name="notes_saved">A jegyzet mentve.</string>
+    <string name="notes_capture_help">
+        Kezdje a bevitelt például így: „jegyezd fel: …”, „jegyzet: …”, „make a note: …” vagy „note that …”.
+        A fennmaradó szöveg változtatás nélkül kerül mentésre.
+    </string>
+    <string name="notes_too_long">
+        A jegyzet nem került mentésre. Legfeljebb 8192 karaktert használjon, NUL karakter nélkül, a szöveg
+        nem rövidül le észrevétlenül.
+    </string>
+    <string name="notes_previous">Újabb jegyzetek</string>
+    <string name="notes_next">Régebbi jegyzetek</string>
+    <string name="tools_action_ready">A folytatáshoz koppintson az alábbi műveletre.</string>
+    <string name="assistant_read_answer">Válasz felolvasása</string>
+    <string name="assistant_stop_reading">Felolvasás leállítása</string>
+    <string name="tools_faster_answers">Gyorsabb válaszok</string>
+    <string name="tools_faster_answers_summary">
+        Az Ön telefonjának processzorához igazítja a modellt. A Tabiti működése közben több memóriát használ.
+    </string>
+    <string name="fast_time_result">A helyi idő %1$s.</string>
+    <string name="fast_calculation_result">Az eredmény: %1$s.</string>
+    <string name="fast_conversion_result">%1$s %2$s = %3$s %4$s.</string>
+    <string name="fast_command_unavailable">Az Ön kérését nem sikerült teljesíteni.</string>
+    <string name="fast_choose_app">Válasszon alkalmazást</string>
+    <string name="assistant_preparing">A modell előkészítése…</string>
+    <string name="assistant_retry">Újrapróbálkozás</string>
+    <string name="assistant_new_conversation">Új beszélgetés indítása</string>
+    <string name="assistant_app_permissions">Alkalmazásengedélyek megnyitása</string>
+    <string name="assistant_example_timer">Állítson be időzítőt 5 percre</string>
+    <string name="assistant_example_note">Jegyezd fel: kenyeret kell vennem</string>
+    <string name="assistant_example_calendar">Keresse meg a mai naptáreseményeimet</string>
+    <string name="assistant_example_call">Hívja fel Annát</string>
+    <string name="calendar_read_events">Események olvasása</string>
+    <string name="calendar_access_summary">
+        Az események olvasásához naptárengedély szükséges. Létrehozáshoz vagy szerkesztéshez a Tabiti megnyitja a
+        naptáralkalmazást, ott ellenőrizze és mentse a módosításokat.
+    </string>
+    <string name="assistant_history_clear_confirm">Törli az összes előzményt? A művelet nem vonható vissza.</string>
+    <string name="assistant_history_delete_confirm">Törli ezt az előzményt? A művelet nem vonható vissza.</string>
+    <string name="assistant_history_delete_action">Törlés</string>
+    <string name="notes_pin">Jegyzet rögzítése</string>
+    <string name="notes_unpin">Jegyzet rögzítésének feloldása</string>
+    <string name="notes_pinned_header">Rögzített jegyzetek</string>
+    <string name="notes_pinned">Rögzítve</string>
+    <string name="notes_undo">Visszavonás</string>
+    <plurals name="notes_deleted">
+        <item quantity="one">%1$d jegyzet törölve</item>
+        <item quantity="other">%1$d jegyzet törölve</item>
+    </plurals>
+    <string name="settings_models_title">Offline modellek</string>
+    <string name="settings_models_summary">
+        A Tabiti csevegő-, beszédfelismerő és felolvasó modelljeit a MosaicStore-ban töltheti le és kezelheti.
+    </string>
+    <string name="settings_voice_title">Felolvasás</string>
+    <string name="settings_read_answers">Válaszok automatikus felolvasása</string>
+    <string name="settings_read_answers_summary">
+        A szóban feltett kérdésekre adott válaszokat a Tabiti mindig felolvassa. Kapcsolja be, ha a begépelt
+        kérdésekre adott válaszokat is hallani szeretné.
+    </string>
 </resources>
